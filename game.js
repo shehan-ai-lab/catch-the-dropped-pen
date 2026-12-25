@@ -16,6 +16,9 @@ let state = 'start';
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 
+// Where the W x H scene sits in the window, in CSS pixels. Set by resize().
+const view = { scale: 1, x: 0, y: 0, dpr: 1 };
+
 // ---------- Object types ----------
 const TYPES = {
   mug:      { g: 1500, drag: 0.55, rotSpeed: 0.8, fragile: true },
@@ -244,7 +247,7 @@ let grabbedObj = null;
 
 function canvasPos(e) {
   const r = canvas.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
+  return { x: (e.clientX - r.left - view.x) / view.scale, y: (e.clientY - r.top - view.y) / view.scale };
 }
 
 window.addEventListener('mousemove', function (e) {
@@ -910,9 +913,10 @@ function drawObject(c, o) {
 }
 
 function render() {
-  const scale = canvas.width / W;
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  ctx.clearRect(0, 0, W, H);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const scale = view.scale * view.dpr;
+  ctx.setTransform(scale, 0, 0, scale, view.x * view.dpr, view.y * view.dpr);
   let sx = 0;
   let sy = 0;
   if (performance.now() < shakeUntil) {
@@ -921,7 +925,13 @@ function render() {
   }
   ctx.save();
   if (sx !== 0 || sy !== 0) ctx.translate(sx, sy);
+  // keep the floor tiles inside the scene
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, H);
+  ctx.clip();
   drawBackground(ctx);
+  ctx.restore();
   for (const o of objects) drawTrail(ctx, o);
   for (const o of objects) drawObject(ctx, o);
   for (const d of droplets) drawDroplet(ctx, d);
@@ -963,6 +973,11 @@ function resize() {
   canvas.height = Math.floor(window.innerHeight * dpr);
   canvas.style.width = window.innerWidth + 'px';
   canvas.style.height = window.innerHeight + 'px';
+  // fit the whole scene in the window and center it
+  view.dpr = dpr;
+  view.scale = Math.min(window.innerWidth / W, window.innerHeight / H);
+  view.x = (window.innerWidth - W * view.scale) / 2;
+  view.y = (window.innerHeight - H * view.scale) / 2;
 }
 window.addEventListener('resize', resize);
 resize();
