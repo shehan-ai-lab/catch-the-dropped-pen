@@ -5,6 +5,8 @@ save them before they hit the floor. Drop the mug or the butter and it's over.
 
 AI-generated experiment, not production code.
 
+**[Play it in your browser](https://shehan-ai-lab.github.io/catch-the-dropped-pen/)** (needs a mouse)
+
 ## Run
 
 Open `index.html` in a browser. No dependencies, no build step, no external
