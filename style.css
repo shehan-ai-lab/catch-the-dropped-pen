@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14161a; }
+body { position: relative; }
+#game { position: fixed; inset: 0; display: block; cursor: none; }
+#hud {
+  position: fixed; top: 10px; left: 12px; right: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+  pointer-events: none; z-index: 15; color: #f9fafb;
+}
+#hud-left { font-size: 16px; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+#focus { display: flex; align-items: center; gap: 8px; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+#focus-fill { width: 25%; height: 8px; border-radius: 4px; background: linear-gradient(90deg,#f59e0b,#22c55e); transition: width 0.25s; }
+#mute-btn { pointer-events: auto; padding: 6px 12px; border-radius: 8px; border: none; background: #374151; color: #f9fafb; cursor: pointer; }
+#start, #gameover {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(8,10,14,0.78); color: #f9fafb; z-index: 20;
+  opacity: 0; pointer-events: none; transition: opacity 0.4s; padding: 24px;
+}
+#start.show, #gameover.show { opacity: 1; pointer-events: auto; }
+#start h1, #gameover h1 { font-size: 34px; margin: 0 0 12px; }
+#start p, #gameover p { max-width: 560px; font-size: 16px; line-height: 1.5; margin: 6px 0; }
+#go-cause { font-style: italic; color: #fbbf24; }
+.hint { font-size: 14px; opacity: 0.8; margin-top: 18px; }

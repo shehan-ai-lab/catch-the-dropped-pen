@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the Dropped Pen (Slow-Mo Chaos)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div id="hud-left">Score: <span id="hud-score">0</span> &nbsp;|&nbsp; Wave: <span id="hud-wave">1</span></div>
+  <div id="focus">
+    <span>Focus/Slow-Mo</span>
+    <div id="focus-fill"></div>
+  </div>
+  <button id="mute-btn" title="Mute">Mute</button>
+</div>
+<div id="start" class="show">
+  <h1>Catch the Dropped Pen (Slow-Mo Chaos)</h1>
+  <p>Objects fall from the desk edge. Move fast + click to flick an object up, or click-hold an object and release to toss it back onto the safe desk ledge.</p>
+  <p class="hint">Click or press SPACE to start</p>
+</div>
+<div id="gameover">
+  <h1>Game Over</h1>
+  <p id="go-cause"></p>
+  <p>Survival time: <span id="go-time">0.0s</span> &nbsp;|&nbsp; Items saved: <span id="go-saved">0</span></p>
+  <p class="hint">Press SPACE or Click to restart</p>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
